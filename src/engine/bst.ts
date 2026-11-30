@@ -1,0 +1,90 @@
+import type { NodeId, Step, TreeState, TreeNode } from './types'
+
+export class Bst {
+  private nodes: Record<NodeId, TreeNode> = {}
+  private rootId: NodeId | null = null
+  private nextId = 1
+
+  getState(): TreeState {
+    return { nodes: structuredClone(this.nodes), rootId: this.rootId }
+  }
+
+  insert(value: number): Step[] {
+    const steps: Step[] = []
+
+    if (this.rootId === null) {
+      const id = this.createNode(value)
+      this.rootId = id
+      steps.push(this.snapshot([id], 0, `Tree kosong: nilai ${value} menjadi root.`))
+      return steps
+    }
+
+    let current: NodeId = this.rootId
+    while (true) {
+      const node = this.nodes[current]
+      if (node.value === value) {
+        steps.push(this.snapshot([current], 1, `Nilai ${value} sudah ada di tree, diabaikan.`))
+        return steps
+      }
+
+      steps.push(this.snapshot([current], 1, `Bandingkan ${value} dengan ${node.value}.`))
+
+      const goLeft = value < node.value
+      const child = goLeft ? node.left : node.right
+
+      if (child === null) {
+        steps.push(
+          this.snapshot(
+            [current],
+            goLeft ? 2 : 3,
+            `${value} lebih ${goLeft ? 'kecil' : 'besar'} dari ${node.value}: posisi anak ${goLeft ? 'kiri' : 'kanan'} kosong.`,
+          ),
+        )
+        const id = this.createNode(value)
+        if (goLeft) node.left = id
+        else node.right = id
+        steps.push(this.snapshot([id], 4, `Sisipkan ${value} sebagai anak ${goLeft ? 'kiri' : 'kanan'} dari ${node.value}.`))
+        return steps
+      }
+
+      steps.push(
+        this.snapshot(
+          [child],
+          goLeft ? 2 : 3,
+          `${value} lebih ${goLeft ? 'kecil' : 'besar'} dari ${node.value}: lanjut ke anak ${goLeft ? 'kiri' : 'kanan'}.`,
+        ),
+      )
+      current = child
+    }
+  }
+
+  private createNode(value: number): NodeId {
+    const id = this.nextId++
+    this.nodes[id] = { id, value, left: null, right: null }
+    return id
+  }
+
+  private snapshot(highlighted: NodeId[], activeLine: number, message: string): Step {
+    return {
+      state: this.getState(),
+      highlighted,
+      activeLine,
+      message,
+    }
+  }
+}
+
+export function inorder(state: TreeState): number[] {
+  const out: number[] = []
+
+  const walk = (id: NodeId | null) => {
+    if (id === null) return
+    const node = state.nodes[id]
+    walk(node.left)
+    out.push(node.value)
+    walk(node.right)
+  }
+
+  walk(state.rootId)
+  return out
+}
