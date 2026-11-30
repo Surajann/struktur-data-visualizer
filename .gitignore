@@ -23,8 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 
-# superpowers scratch
-.superpowers/
 
-# internal planning doc (kept local only)
-PLAN.md
