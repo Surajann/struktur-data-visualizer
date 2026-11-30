@@ -39,6 +39,10 @@ src/
   App.tsx     # rangkaian UI
 ```
 
+## Lisensi
+
+[MIT](LICENSE)
+
 ## Roadmap
 
 - Graph BFS/DFS
