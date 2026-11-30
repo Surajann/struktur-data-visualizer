@@ -53,6 +53,14 @@ describe('usePlayback', () => {
     expect(result.current.isPlaying).toBe(true)
   })
 
+  it('next dan prev aman saat tidak ada step', () => {
+    const { result } = renderHook(() => usePlayback())
+    act(() => result.current.next())
+    act(() => result.current.prev())
+    expect(result.current.index).toBe(0)
+    expect(result.current.total).toBe(0)
+  })
+
   it('membersihkan timer saat unmount', () => {
     const { result, unmount } = renderHook(() => usePlayback())
     act(() => result.current.load([step('a'), step('b')]))

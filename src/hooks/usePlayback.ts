@@ -50,11 +50,13 @@ export function usePlayback(): Playback {
   const pause = () => setIsPlaying(false)
 
   const next = () => {
+    if (total === 0) return
     setIsPlaying(false)
     setIndex((i) => Math.min(i + 1, total - 1))
   }
 
   const prev = () => {
+    if (total === 0) return
     setIsPlaying(false)
     setIndex((i) => Math.max(i - 1, 0))
   }

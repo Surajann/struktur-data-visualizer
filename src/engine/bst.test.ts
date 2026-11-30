@@ -98,10 +98,10 @@ describe('Bst.delete', () => {
   })
 
   it('menangani successor yang merupakan anak kanan langsung', () => {
-    const bst = makeBst([50, 70, 80])
+    const bst = makeBst([50, 30, 70, 80])
     bst.delete(50)
     const state = bst.getState()
-    expect(inorder(state)).toEqual([70, 80])
+    expect(inorder(state)).toEqual([30, 70, 80])
     expect(state.nodes[state.rootId!].value).toBe(70)
   })
 
