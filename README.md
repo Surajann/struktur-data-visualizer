@@ -25,10 +25,6 @@ npm run build      # build produksi ke dist/
 npm run preview    # pratinjau hasil build
 ```
 
-> Catatan pengembangan: proyek ini dikembangkan di drive NTFS yang tidak
-> mendukung symlink, sehingga `.npmrc` berisi `bin-links=false` dan seluruh
-> binary dipanggil lewat `node node_modules/...`.
-
 ## Struktur folder
 
 ```
