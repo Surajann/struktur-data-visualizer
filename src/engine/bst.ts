@@ -58,6 +58,39 @@ export class Bst {
     }
   }
 
+  search(value: number): Step[] {
+    const steps: Step[] = []
+
+    if (this.rootId === null) {
+      steps.push(this.snapshot([], 0, 'Tree masih kosong.'))
+      return steps
+    }
+
+    let current: NodeId | null = this.rootId
+    while (current !== null) {
+      const node = this.nodes[current]
+      if (node.value === value) {
+        steps.push(this.snapshot([current], 2, `Nilai ${value} ditemukan.`))
+        return steps
+      }
+
+      steps.push(this.snapshot([current], 1, `Bandingkan ${value} dengan ${node.value}.`))
+
+      const goLeft = value < node.value
+      steps.push(
+        this.snapshot(
+          [current],
+          goLeft ? 3 : 4,
+          `${value} lebih ${goLeft ? 'kecil' : 'besar'} dari ${node.value}: cari di ${goLeft ? 'kiri' : 'kanan'}.`,
+        ),
+      )
+      current = goLeft ? node.left : node.right
+    }
+
+    steps.push(this.snapshot([], 5, `Nilai ${value} tidak ditemukan.`))
+    return steps
+  }
+
   private createNode(value: number): NodeId {
     const id = this.nextId++
     this.nodes[id] = { id, value, left: null, right: null }

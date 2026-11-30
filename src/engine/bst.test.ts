@@ -36,3 +36,30 @@ describe('Bst.insert', () => {
     expect(inorder(first.at(-1)!.state)).toEqual([30])
   })
 })
+
+describe('Bst.search', () => {
+  it('menemukan nilai dan menyorot jalur', () => {
+    const bst = new Bst()
+    ;[50, 30, 70].forEach((v) => bst.insert(v))
+    const steps = bst.search(70)
+    const targetId = Object.values(bst.getState().nodes).find((n) => n.value === 70)!.id
+    expect(steps.at(-1)!.message).toBe('Nilai 70 ditemukan.')
+    expect(steps.at(-1)!.highlighted).toContain(targetId)
+  })
+
+  it('melaporkan nilai yang tidak ada tanpa mengubah tree', () => {
+    const bst = new Bst()
+    ;[50, 30, 70].forEach((v) => bst.insert(v))
+    const before = inorder(bst.getState())
+    const steps = bst.search(99)
+    expect(inorder(bst.getState())).toEqual(before)
+    expect(steps.at(-1)!.message).toBe('Nilai 99 tidak ditemukan.')
+  })
+
+  it('menangani tree kosong', () => {
+    const steps = new Bst().search(1)
+    expect(steps).toHaveLength(1)
+    expect(steps[0].state.rootId).toBeNull()
+    expect(steps[0].message).toMatch(/kosong/i)
+  })
+})
