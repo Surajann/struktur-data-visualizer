@@ -68,7 +68,7 @@ export class Bst {
 
     let current: NodeId | null = this.rootId
     while (current !== null) {
-      const node = this.nodes[current]
+      const node: TreeNode = this.nodes[current]
       if (node.value === value) {
         steps.push(this.snapshot([current], 2, `Nilai ${value} ditemukan.`))
         return steps
@@ -76,7 +76,7 @@ export class Bst {
 
       steps.push(this.snapshot([current], 1, `Bandingkan ${value} dengan ${node.value}.`))
 
-      const goLeft = value < node.value
+      const goLeft: boolean = value < node.value
       steps.push(
         this.snapshot(
           [current],
@@ -105,7 +105,7 @@ export class Bst {
 
     while (target !== null && this.nodes[target].value !== value) {
       steps.push(this.snapshot([target], 0, `Bandingkan ${value} dengan ${this.nodes[target].value}.`))
-      const goLeft = value < this.nodes[target].value
+      const goLeft: boolean = value < this.nodes[target].value
       parent = target
       dir = goLeft ? 'left' : 'right'
       target = goLeft ? this.nodes[target].left : this.nodes[target].right
@@ -128,7 +128,7 @@ export class Bst {
     if (node.left === null && node.right === null) {
       detach(null)
       delete this.nodes[target]
-      steps.push(this.snapshot([], 1, `Nilai ${removedValue} adalah node daun: hapus langsung.`))
+      steps.push(this.snapshot([], 1, `Nilai ${removedValue} dihapus.`))
       return steps
     }
 
@@ -136,7 +136,7 @@ export class Bst {
       const child = (node.left ?? node.right) as NodeId
       detach(child)
       delete this.nodes[target]
-      steps.push(this.snapshot([child], 2, `Nilai ${removedValue} punya satu anak: sambungkan anak ke parent.`))
+      steps.push(this.snapshot([child], 2, `Nilai ${removedValue} dihapus.`))
       return steps
     }
 
