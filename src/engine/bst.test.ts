@@ -63,3 +63,59 @@ describe('Bst.search', () => {
     expect(steps[0].message).toMatch(/kosong/i)
   })
 })
+
+const makeBst = (values: number[]) => {
+  const bst = new Bst()
+  values.forEach((v) => bst.insert(v))
+  return bst
+}
+
+describe('Bst.delete', () => {
+  it('menghapus node daun', () => {
+    const bst = makeBst([50, 30, 70])
+    bst.delete(30)
+    expect(inorder(bst.getState())).toEqual([50, 70])
+  })
+
+  it('menghapus node dengan satu anak', () => {
+    const bst = makeBst([50, 30, 20])
+    bst.delete(30)
+    expect(inorder(bst.getState())).toEqual([20, 50])
+  })
+
+  it('menghapus node dengan dua anak memakai successor', () => {
+    const bst = makeBst([50, 30, 70, 60, 80])
+    bst.delete(50)
+    const state = bst.getState()
+    expect(inorder(state)).toEqual([30, 60, 70, 80])
+    expect(state.nodes[state.rootId!].value).toBe(60)
+  })
+
+  it('memindahkan anak kanan successor dengan benar', () => {
+    const bst = makeBst([50, 30, 70, 60, 65])
+    bst.delete(50)
+    expect(inorder(bst.getState())).toEqual([30, 60, 65, 70])
+  })
+
+  it('menangani successor yang merupakan anak kanan langsung', () => {
+    const bst = makeBst([50, 70, 80])
+    bst.delete(50)
+    const state = bst.getState()
+    expect(inorder(state)).toEqual([70, 80])
+    expect(state.nodes[state.rootId!].value).toBe(70)
+  })
+
+  it('menghapus root satu-satunya', () => {
+    const bst = makeBst([50])
+    bst.delete(50)
+    expect(inorder(bst.getState())).toEqual([])
+    expect(bst.getState().rootId).toBeNull()
+  })
+
+  it('melaporkan nilai yang tidak ada', () => {
+    const bst = makeBst([50])
+    const steps = bst.delete(99)
+    expect(inorder(bst.getState())).toEqual([50])
+    expect(steps.at(-1)!.message).toBe('Nilai 99 tidak ditemukan.')
+  })
+})
