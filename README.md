@@ -1,4 +1,4 @@
-# Visualisasi BST
+# Struktur Data Visualizer
 
 Aplikasi web untuk memvisualisasikan operasi **Binary Search Tree** langkah demi langkah: masukkan angka, lalu lihat bagaimana insert, search, dan delete berjalan satu langkah pada satu waktu, lengkap dengan sorotan pseudocode.
 

@@ -22,7 +22,7 @@ export default function App(): ReactElement {
   return (
     <div className="app">
       <header>
-        <h1>Visualisasi BST</h1>
+        <h1>Struktur Data Visualizer</h1>
         <p>Lihat langkah demi langkah cara insert, search, dan delete bekerja pada Binary Search Tree.</p>
       </header>
       <main>

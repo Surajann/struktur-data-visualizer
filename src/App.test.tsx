@@ -5,6 +5,6 @@ import App from './App'
 describe('App', () => {
   it('menampilkan judul aplikasi', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: /visualisasi bst/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /struktur data visualizer/i })).toBeInTheDocument()
   })
 })
