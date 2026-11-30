@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Visualisasi BST
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplikasi web untuk memvisualisasikan operasi **Binary Search Tree** langkah demi langkah: masukkan angka, lalu lihat bagaimana insert, search, dan delete berjalan satu langkah pada satu waktu, lengkap dengan sorotan pseudocode.
 
-Currently, two official plugins are available:
+## Fitur
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Insert** — lihat perbandingan nilai dan penyisipan node baru.
+- **Search** — jalur yang dikunjungi disorot sampai nilai ditemukan (atau tidak).
+- **Delete** — menangani node daun, satu anak, dan dua anak (in-order successor).
+- **Playback** — play/pause, maju/mundur langkah, dan pilihan kecepatan.
+- **Panel pseudocode** — baris yang sedang dieksekusi disorot.
+- **Responsif & aksesibel** — dark theme, label ARIA, `prefers-reduced-motion`.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite · Vitest · Testing Library · SVG
 
-## Expanding the Oxlint configuration
+## Cara menjalankan
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev        # server pengembangan
+npm test           # jalankan seluruh test
+npm run build      # build produksi ke dist/
+npm run preview    # pratinjau hasil build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+> Catatan pengembangan: proyek ini dikembangkan di drive NTFS yang tidak
+> mendukung symlink, sehingga `.npmrc` berisi `bin-links=false` dan seluruh
+> binary dipanggil lewat `node node_modules/...`.
+
+## Struktur folder
+
+```
+src/
+  engine/     # logika BST murni (tanpa React) + layout + pseudocode
+  hooks/      # usePlayback
+  components/ # TreeView, OperationForm, PseudocodePanel, Controls
+  App.tsx     # rangkaian UI
+```
+
+## Roadmap
+
+- Graph BFS/DFS
+- AVL tree
+- URL sharing untuk input tree
+
+## Deploy
+
+Build `dist/` bisa di-hosting ke Vercel atau Netlify (drag-and-drop, atau
+hubungkan repo). Untuk GitHub Pages, set `base` di `vite.config.ts` sesuai
+nama repo sebelum build.
